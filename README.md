@@ -8,12 +8,12 @@ _让研究的每一步衔接起来。 / Connect each step of research._
 
 [简体中文](README.md) · [English](README.en.md)
 
-[![Version](https://img.shields.io/badge/version-17.0.0-245ac7?style=flat-square)](https://github.com/groele/Zotero-MindFlow/releases/tag/v17.0.0)
+[![Version](https://img.shields.io/badge/version-17.1.0-245ac7?style=flat-square)](https://github.com/groele/Zotero-MindFlow/releases/tag/v17.1.0)
 [![Zotero Compatibility](https://img.shields.io/badge/Zotero-10.0--12.*-brightgreen?style=flat-square)](https://www.zotero.org/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-orange?style=flat-square)](LICENSE)
-[![Tests Passing](https://img.shields.io/badge/host_tests-130%20passed-success?style=flat-square)](https://github.com/groele/Zotero-MindFlow)
+[![Tests Passing](https://img.shields.io/badge/host_tests-131%20passed-success?style=flat-square)](https://github.com/groele/Zotero-MindFlow)
 
-[📦 下载 XPI](https://github.com/groele/Zotero-MindFlow/releases/download/v17.0.0/zotero-mindflow-17.0.0.xpi) · [📝 更新日志](docs/releases/v17.0.0.md) · [💬 问题反馈](https://github.com/groele/Zotero-MindFlow/issues)
+[📦 下载 XPI](https://github.com/groele/Zotero-MindFlow/releases/download/v17.1.0/zotero-mindflow-17.1.0.xpi) · [📝 更新日志](docs/releases/v17.1.0.md) · [💬 问题反馈](https://github.com/groele/Zotero-MindFlow/issues)
 
 [📖 产品定位](#overview) · [📦 安装与更新](#installation) · [🚀 快速开始](#quick-start) · [🛠️ 核心功能](#features) · [✨ 深度特性解析](#highlights) · [⚙️ 设置与使用](#settings) · [🔒 数据、同步与外部服务](#data) · [🧪 兼容性与验证范围](#compatibility) · [❓ 常见问题](#troubleshooting) · [💻 开发与详细文档](#development) · [🔗 系列产品](#series) · [📄 项目来源与许可](#license)
 

@@ -1,10 +1,11 @@
 import {
   Layout, Palette, ChevronDown, Check, Command, Inbox, Sparkles,
   Layers, Expand, GitBranch, ListTree, ListTree as ListTreeIcon,
-  Maximize2, Search as SearchIcon, Presentation,
+  Maximize2, Network, Search as SearchIcon, Presentation,
 } from 'lucide-react';
 import { THEMES } from '../../core/theme/themes';
 import type { ThemeColors } from '../../core/model/types';
+import { uiText } from '../../services/zotero/zoteroEnvironment';
 import type { ToolbarGroupProps } from './ToolbarConfig';
 
 export const ToolbarViewControls = ({ ctx }: ToolbarGroupProps) => {
@@ -13,6 +14,7 @@ export const ToolbarViewControls = ({ ctx }: ToolbarGroupProps) => {
     currentLayout, onLayoutChange, isThemeMenuOpen, onThemeChange, currentThemeId,
     onOpenCommandPalette, isInboxOpen, onToggleInbox, onOpenTemplates, toolbarTemplatesPlacement,
     onCollapseByLevel, isLevelMenuOpen, setIsLevelMenuOpen, isOutlineOpen, onToggleOutline,
+    isGraphOpen, onToggleGraph,
     onToggleZen, onOpenSearch, onStartPresentation, toolbarPresentationPlacement,
   } = ctx;
 
@@ -203,6 +205,19 @@ export const ToolbarViewControls = ({ ctx }: ToolbarGroupProps) => {
           className={`p-1.5 rounded-lg transition-colors ${isOutlineOpen ? 'bg-blue-100 dark:bg-blue-900/40 text-blue-600' : 'text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800'}`}
         >
           <ListTree className="w-4 h-4" />
+        </button>
+      )}
+
+      {/* Knowledge & Citation Graph toggle */}
+      {onToggleGraph && (
+        <button
+          onClick={onToggleGraph}
+          title={uiText('知识与引文关系图谱 (Knowledge & Citation Graph)', 'Knowledge & Citation Graph')}
+          aria-pressed={Boolean(isGraphOpen)}
+          className={`flex items-center gap-1 px-2 py-1 rounded-lg text-xs font-medium transition-colors ${isGraphOpen ? 'bg-sky-100 dark:bg-sky-900/40 text-sky-700 dark:text-sky-300' : 'text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800'}`}
+        >
+          <Network className="w-4 h-4 text-sky-500" />
+          <span className="hidden xl:inline">{uiText('引文图谱', 'Graph')}</span>
         </button>
       )}
 

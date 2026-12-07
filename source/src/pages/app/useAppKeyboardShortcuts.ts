@@ -8,7 +8,7 @@ export const useAppKeyboardShortcuts = (ctx: AppContext): void => {
   const { selectedId, setSelectedId, selectedIds, setSelectedIds, editingId,
          setEditingId, isZoteroMode, aiWorkflow, setViewport, isShortcutsOpen,
          setIsShortcutsOpen, isCommandPaletteOpen, setIsCommandPaletteOpen, isTemplateModalOpen, isWelcomeOpen,
-         isSettingsOpen, isZenMode, setIsZenMode, isSearchOpen, setIsSearchOpen,
+         isSettingsOpen, isZenMode, setIsZenMode, isSearchOpen, setIsSearchOpen, isGraphOpen, setIsGraphOpen,
          isPresentationOpen, setIsPresentationOpen, contextMenuState, setContextMenuState, canvasContextMenuState,
          setCanvasContextMenuState, setSaveStatus, latestDocRef, zoteroSyncQueueRef, currentDocIdRef,
          containerRef, centerCanvas, flushCurrentDocument, persistArchiveAssociation, layout,
@@ -31,6 +31,10 @@ export const useAppKeyboardShortcuts = (ctx: AppContext): void => {
         }
         if (isSearchOpen) {
           setIsSearchOpen(false);
+          return;
+        }
+        if (isGraphOpen) {
+          setIsGraphOpen(false);
           return;
         }
         if (isPresentationOpen) {

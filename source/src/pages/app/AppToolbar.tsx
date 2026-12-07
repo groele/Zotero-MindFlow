@@ -8,7 +8,7 @@ export const AppToolbar = ({ ctx }: { ctx: AppContext }) => {
   const { isSidepanelMode, doc, setDoc, selectedId, isZoteroMode,
          isAiAnalyzing, isArchivingAiDraft, viewport, setViewport, isWorkbenchOpen,
          workbenchTab, setIsShortcutsOpen, setIsCommandPaletteOpen, setIsTemplateModalOpen, isZenMode,
-         setIsZenMode, setIsSearchOpen, setIsPresentationOpen, settings, saveStatus,
+         setIsZenMode, setIsSearchOpen, isGraphOpen, setIsGraphOpen, setIsPresentationOpen, settings, saveStatus,
          canUndo, canRedo, centerCanvas, showWorkbenchTab, toggleZen,
          layout, handleAddChild, handleAddSibling, handleDeleteNode, handleImportNodeImage,
          handleUndo, handleRedo, handleCollapseByLevel, handleOpenSettings, handleCreateFromZoteroItems,
@@ -43,6 +43,8 @@ export const AppToolbar = ({ ctx }: { ctx: AppContext }) => {
           onResetZoom={() => centerCanvas(layout.bounds)}
           isOutlineOpen={isWorkbenchOpen && workbenchTab === 'outline'}
           onToggleOutline={() => { void showWorkbenchTab('outline', true); }}
+          isGraphOpen={isGraphOpen}
+          onToggleGraph={() => setIsGraphOpen((prev: boolean) => !prev)}
           isInboxOpen={isWorkbenchOpen && workbenchTab === 'inbox'}
           onToggleInbox={() => { void showWorkbenchTab('inbox', true); }}
           onOpenCommandPalette={() => setIsCommandPaletteOpen(true)}

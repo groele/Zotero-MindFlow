@@ -28,6 +28,8 @@ export interface ToolbarProps {
   onFitScreen?: () => void;
   isOutlineOpen: boolean;
   onToggleOutline: () => void;
+  isGraphOpen?: boolean;
+  onToggleGraph?: () => void;
   isInboxOpen?: boolean;
   onToggleInbox?: () => void;
   onOpenCommandPalette?: () => void;

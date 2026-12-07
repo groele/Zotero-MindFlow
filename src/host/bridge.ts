@@ -4,12 +4,14 @@
  */
 
 import type { MindFlowConstants } from './constants.js';
+import { createCitationGraphIndex } from './citationIndex.js';
 
 export function createBridgeModule(deps: any = {}) {
   const getZotero = () => deps.Zotero || (globalThis as any).Zotero;
   const getHost = () => deps.host || (globalThis as any).Zotero?.MindFlow;
   const getConstants = () => deps.constants || (globalThis as any).MindFlowConstants || {};
   let boundInjectedElements: Map<any, any> | null = deps.injectedElements || null;
+  const citationIndex = createCitationGraphIndex({ get Zotero() { return getZotero(); } });
 
   function setInjectedElements(map: Map<any, any> | null) {
     boundInjectedElements = map;
@@ -163,6 +165,26 @@ export function createBridgeModule(deps: any = {}) {
     };
   }
 
+  function handleCitationGraphMessage(source: any, data: any, responseOrigin: string) {
+    if (!data || data.type !== 'MINDFLOW_CITATION_GRAPH' || typeof data.requestId !== 'string' || data.requestId.length >= 100) {
+      return false;
+    }
+    const reply = (payload: any) => {
+      try {
+        source?.postMessage?.({ type: 'MINDFLOW_CITATION_GRAPH_RESULT', requestId: data.requestId, ...payload }, responseOrigin);
+      } catch (_) {}
+    };
+    citationIndex.getGraphSnapshot({
+      libraryID: data.libraryID,
+      collectionKey: data.collectionKey,
+      forceRefresh: data.forceRefresh === true,
+      maxNodes: data.maxNodes,
+    })
+      .then((result) => reply({ success: true, result }))
+      .catch((error) => reply({ success: false, error: error?.message || String(error) }));
+    return true;
+  }
+
   return {
     setInjectedElements,
     sameWindow,
@@ -174,6 +196,10 @@ export function createBridgeModule(deps: any = {}) {
     updateStandaloneContext,
     openTargetIdentity,
     openActionMessage,
+    getCitationGraph: citationIndex.getGraphSnapshot,
+    markCitationGraphDirty: citationIndex.markDirty,
+    handleCitationGraphMessage,
+    disposeCitationGraph: citationIndex.dispose,
   };
 }
 

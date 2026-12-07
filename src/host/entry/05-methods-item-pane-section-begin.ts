@@ -29,6 +29,7 @@
               notify: (event, type, ids) => {
                 if (type !== 'item' || !Array.isArray(ids) || !ids.length) return;
                 if (!['add', 'modify', 'delete', 'trash', 'move', 'remove', 'refresh'].includes(event)) return;
+                mfBridge?.markCitationGraphDirty?.(event, type, ids);
                 if (!this._itemPaneStates?.size) return;
                 const idSet = new Set(ids.map(Number));
                 for (const state of [...this._itemPaneStates]) {

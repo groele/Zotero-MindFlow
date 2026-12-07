@@ -950,6 +950,7 @@
               notify: (event, type, ids) => {
                 if (type !== 'item' || !Array.isArray(ids) || !ids.length) return;
                 if (!['add', 'modify', 'delete', 'trash', 'move', 'remove', 'refresh'].includes(event)) return;
+                mfBridge?.markCitationGraphDirty?.(event, type, ids);
                 if (!this._itemPaneStates?.size) return;
                 const idSet = new Set(ids.map(Number));
                 for (const state of [...this._itemPaneStates]) {
@@ -1838,6 +1839,8 @@
               .catch((error) => reply(null, error?.message || String(error)));
             return;
           }
+
+          if (data.type === 'MINDFLOW_CITATION_GRAPH' && mfBridge?.handleCitationGraphMessage?.(source, data, responseOrigin)) return;
 
           // A. Locate and highlight item in Library
           if (data.type === 'MINDFLOW_LOCATE_ITEM' && (data.key || data.doi || data.text || data.note)) {
@@ -4230,6 +4233,7 @@
         } catch (_) {}
         this._itemPaneNotifierID = null;
       }
+      mfBridge?.disposeCitationGraph?.();
       if (this.itemPaneSectionID && typeof Zotero.ItemPaneManager?.unregisterSection === 'function') {
         try {
           Zotero.ItemPaneManager.unregisterSection(this.itemPaneSectionID);

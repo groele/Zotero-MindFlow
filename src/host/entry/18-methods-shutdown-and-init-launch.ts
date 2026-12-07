@@ -27,6 +27,7 @@
         } catch (_) {}
         this._itemPaneNotifierID = null;
       }
+      mfBridge?.disposeCitationGraph?.();
       if (this.itemPaneSectionID && typeof Zotero.ItemPaneManager?.unregisterSection === 'function') {
         try {
           Zotero.ItemPaneManager.unregisterSection(this.itemPaneSectionID);

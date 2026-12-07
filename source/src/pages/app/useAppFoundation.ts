@@ -67,6 +67,7 @@ export const useAppFoundation = (ctx: AppContext): void => {
 
   // New features: In-canvas Search, Presentation Mode, Node Context Menu, Commercial License
   const [isSearchOpen, setIsSearchOpen] = useState(false);
+  const [isGraphOpen, setIsGraphOpen] = useState(false);
   const [searchMatchedIds, setSearchMatchedIds] = useState<string[]>([]);
   const [focusedTag, setFocusedTag] = useState<string | null>(null);
   useEffect(() => { setFocusedTag(null); }, [doc?.id]);
@@ -215,7 +216,7 @@ export const useAppFoundation = (ctx: AppContext): void => {
                       isShortcutsOpen, setIsShortcutsOpen, isCommandPaletteOpen, setIsCommandPaletteOpen, isTemplateModalOpen,
                       setIsTemplateModalOpen, isWelcomeOpen, setIsWelcomeOpen, isSettingsOpen, setIsSettingsOpen,
                       isZenMode, setIsZenMode, importFileInputRef, pendingFileImportRef, isSearchOpen,
-                      setIsSearchOpen, searchMatchedIds, setSearchMatchedIds, focusedTag, setFocusedTag,
+                      setIsSearchOpen, isGraphOpen, setIsGraphOpen, searchMatchedIds, setSearchMatchedIds, focusedTag, setFocusedTag,
                       isPresentationOpen, setIsPresentationOpen, contextMenuState, setContextMenuState, canvasContextMenuState,
                       setCanvasContextMenuState, relationships, setRelationships, settings, setSettings,
                       latestWebdavRef, saveStatus, setSaveStatus, cleanDocRef, cleanRelationshipsRef,

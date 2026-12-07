@@ -1,10 +1,11 @@
 import { LeftWorkbench } from '../../components/sidebar/LeftWorkbench';
-import { addChildNode, deleteNode } from '../../core/model/treeOps';
+import { addChildNode, deleteNode, updateNode } from '../../core/model/treeOps';
 import { CanvasErrorBoundary } from '../../components/canvas/CanvasErrorBoundary';
 import { Canvas } from '../../components/canvas/Canvas';
 import { CanvasSearch } from '../../components/search/CanvasSearch';
 import { Minimap } from '../../components/minimap/Minimap';
 import { PropertySidebar } from '../../components/sidebar/PropertySidebar';
+import { KnowledgeCitationGraph } from '../../components/graph/KnowledgeCitationGraph';
 import type { AppContext } from './appContext';
 
 export const AppWorkspace = ({ ctx }: { ctx: AppContext }) => {
@@ -12,7 +13,7 @@ export const AppWorkspace = ({ ctx }: { ctx: AppContext }) => {
          selectedIds, setEditingId, editingId, isZoteroMode, viewport,
          setViewport, isWorkbenchOpen, setIsWorkbenchOpen, workbenchTab, setWorkbenchTab,
          dockPosition, isPropertySidebarOpen, setIsPropertySidebarOpen, setIsWelcomeOpen, isZenMode,
-         isSearchOpen, setIsSearchOpen, searchMatchedIds, setSearchMatchedIds, focusedTag,
+         isSearchOpen, setIsSearchOpen, isGraphOpen, setIsGraphOpen, searchMatchedIds, setSearchMatchedIds, focusedTag,
          setFocusedTag, relationships, settings, latestDocRef, latestRelationshipsRef,
          emergencyDraftRef, currentDocIdRef, getEmergencyDocument, historyRef, containerRef,
          containerSize, syncHistoryState, handleToggleDockPosition, centerCanvas, flushCurrentDocument,
@@ -157,7 +158,7 @@ export const AppWorkspace = ({ ctx }: { ctx: AppContext }) => {
           )}
         </div>
 
-        {/* Opposite Inspector Sidebar (Node Style, Task, Icons, Tags, Note, Link) */}
+          {/* Opposite Inspector Sidebar (Node Style, Task, Icons, Tags, Note, Link) */}
         {!isZenMode && isPropertySidebarOpen && selectedNode && (
           <PropertySidebar
             key={doc.id}
@@ -168,6 +169,36 @@ export const AppWorkspace = ({ ctx }: { ctx: AppContext }) => {
             onOpenInternalLink={(documentId, nodeId) => { void openDocumentAt(documentId, nodeId); }}
             onClose={() => setIsPropertySidebarOpen(false)}
             dockSide={inspectorDockSide}
+          />
+        )}
+
+        {/* Interactive Knowledge & Citation Graph Overlay */}
+        {isGraphOpen && (
+          <KnowledgeCitationGraph
+            doc={doc}
+            relationships={relationships}
+            theme={theme}
+            onFocusMindMapNode={(nodeId) => {
+              setIsGraphOpen(false);
+              handleSelectAndCenterNode(nodeId);
+            }}
+            onAddPaperToMindMap={(paperNode) => {
+              const parentId = selectedId || doc.root.id;
+              const { newRoot, newNodeId } = addChildNode(doc.root, parentId, paperNode.label);
+              const metaNote = [
+                paperNode.authors?.length ? paperNode.authors.join(', ') : '',
+                paperNode.year || '',
+                paperNode.doi ? `DOI: ${paperNode.doi}` : '',
+              ].filter(Boolean).join(' · ');
+              const updatedRoot = updateNode(newRoot, newNodeId, {
+                link: paperNode.zoteroUri || (paperNode.doi ? `https://doi.org/${paperNode.doi}` : undefined),
+                note: metaNote || undefined,
+              });
+              commitRootChange(updatedRoot);
+              setIsGraphOpen(false);
+              handleSelectAndCenterNode(newNodeId);
+            }}
+            onClose={() => setIsGraphOpen(false)}
           />
         )}
       </div>

@@ -3,7 +3,7 @@ import { LayoutNode } from '../../core/model/types';
 import {
   Search, Plus, CornerDownRight, Layout, Palette,
   ListTree, Download, Maximize2, HelpCircle, Inbox,
-  FileText, ArrowRight, Settings, Sparkles
+  FileText, ArrowRight, Settings, Sparkles, Network
 } from 'lucide-react';
 
 export interface CommandItem {
@@ -23,6 +23,7 @@ interface CommandPaletteProps {
   onAddChild: () => void;
   onAddSibling: () => void;
   onToggleOutline: () => void;
+  onToggleGraph?: () => void;
   onToggleInbox: () => void;
   onToggleZen: () => void;
   onChangeLayout: (layout: 'mindmap' | 'logic-right' | 'org-down') => void;
@@ -45,6 +46,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
   onAddChild,
   onAddSibling,
   onToggleOutline,
+  onToggleGraph,
   onToggleInbox,
   onToggleZen,
   onChangeLayout,
@@ -114,6 +116,14 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
       icon: <Inbox className="w-4 h-4 text-amber-500" />,
       action: onToggleInbox,
     },
+    ...(onToggleGraph ? [{
+      id: 'cmd_graph',
+      title: '知识与引文关系图谱 (Citation & Concept Graph)',
+      subtitle: '查看文库引用关系与导图双链图谱',
+      category: '视图切换' as const,
+      icon: <Network className="w-4 h-4 text-sky-500" />,
+      action: onToggleGraph,
+    }] : []),
     {
       id: 'cmd_zen',
       title: '切换禅模式 (Zen Focus)',

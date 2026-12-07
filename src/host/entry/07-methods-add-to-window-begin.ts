@@ -246,6 +246,8 @@
             return;
           }
 
+          if (data.type === 'MINDFLOW_CITATION_GRAPH' && mfBridge?.handleCitationGraphMessage?.(source, data, responseOrigin)) return;
+
           // A. Locate and highlight item in Library
           if (data.type === 'MINDFLOW_LOCATE_ITEM' && (data.key || data.doi || data.text || data.note)) {
             const reply = (success) => {

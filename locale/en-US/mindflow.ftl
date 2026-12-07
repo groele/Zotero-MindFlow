@@ -190,9 +190,9 @@ mindflow-pref-webdav-autoSyncOnSave-desc = Silently upload workspace incremental
 
 
 mindflow-pref-version = v{ $version }
-mindflow-pref-release-notes-text = 17.0.0: Host lifecycle cleanup, canvas viewport culling, relationship hardening & v17 suite release
-mindflow-pref-release-date = 2026-11-13
-mindflow-pref-release-xpi = zotero-mindflow-17.0.0.xpi
+mindflow-pref-release-notes-text = 17.1.0: Interactive Knowledge & Library Citation Graph with incremental DOI/relation index
+mindflow-pref-release-date = 2026-12-07
+mindflow-pref-release-xpi = zotero-mindflow-17.1.0.xpi
 mindflow-pref-release-repo = github.com/groele/Zotero-MindFlow
 mindflow-pref-release-aria = Version Information
 mindflow-pref-notice-backup = Tip: The extra backup folder does not replace attachments. History snapshots and rollbacks can be viewed and restored in the workspace "History" panel.

@@ -10,7 +10,7 @@ import type { AppContext } from './appContext';
 export const AppOverlays = ({ ctx }: { ctx: AppContext }) => {
   const { setDoc, isZoteroMode, setDockPosition, setIsShortcutsOpen, isShortcutsOpen,
          isCommandPaletteOpen, setIsCommandPaletteOpen, isTemplateModalOpen, setIsTemplateModalOpen, setIsWelcomeOpen,
-         isWelcomeOpen, isSettingsOpen, setIsSettingsOpen, importFileInputRef, settings,
+         isWelcomeOpen, isSettingsOpen, setIsSettingsOpen, setIsGraphOpen, importFileInputRef, settings,
          setSettings, flushCurrentDocument, showWorkbenchTab, toggleZen, layout,
          handleAddChild, handleAddSibling, handleSelectAndCenterNode, openDocumentAt, handleSelectTemplate,
          handleCreateBlankDoc, handleOpenSettings, handleCreateFromZoteroItems, handleRestoreWorkspace, handleExportCurrentDocument,
@@ -26,6 +26,7 @@ export const AppOverlays = ({ ctx }: { ctx: AppContext }) => {
         onAddChild={handleAddChild}
         onAddSibling={() => handleAddSibling(false)}
         onToggleOutline={() => { void showWorkbenchTab('outline'); }}
+        onToggleGraph={() => setIsGraphOpen((prev: boolean) => !prev)}
         onToggleInbox={() => { void showWorkbenchTab('inbox'); }}
         onToggleZen={() => { void toggleZen(); }}
         onChangeLayout={(l) => setDoc((prev: any) => prev ? { ...prev, layoutType: l } : null)}

@@ -31,7 +31,9 @@ export type MindFlowMessageType =
   | 'MINDFLOW_CANCEL_PAPER'
   | 'MINDFLOW_ANALYZE_PAPER'
   | 'MINDFLOW_ANALYZE_PAPER_RESULT'
-  | 'MINDFLOW_ANALYZE_PAPER_PROGRESS';
+  | 'MINDFLOW_ANALYZE_PAPER_PROGRESS'
+  | 'MINDFLOW_CITATION_GRAPH'
+  | 'MINDFLOW_CITATION_GRAPH_RESULT';
 
 export interface BaseIPCMessage {
   type: MindFlowMessageType;
@@ -93,4 +95,61 @@ export interface DocumentContextMessage extends BaseIPCMessage {
   attachmentLibraryID?: number;
   unlinkedContainer?: boolean;
   aiDraft?: boolean;
+}
+
+export interface CitationPaperNode {
+  id: string;
+  itemId: number;
+  key: string;
+  libraryID: number;
+  title: string;
+  year?: string;
+  authors: string[];
+  doi?: string;
+  zoteroUri: string;
+  collectionKeys: string[];
+  tags: string[];
+}
+
+export interface CitationPaperEdge {
+  id: string;
+  source: string;
+  target: string;
+  kind: 'citation' | 'zotero-relation';
+  label?: string;
+}
+
+export interface CitationCollectionSummary {
+  key: string;
+  name: string;
+  libraryID: number;
+}
+
+export interface CitationGraphSnapshot {
+  nodes: CitationPaperNode[];
+  edges: CitationPaperEdge[];
+  collections: CitationCollectionSummary[];
+  activeCollectionKey?: string;
+  stats: {
+    totalItems: number;
+    totalEdges: number;
+    cacheHit: boolean;
+    incrementalUpdates: number;
+    buildMs: number;
+  };
+}
+
+export interface CitationGraphRequestMessage extends BaseIPCMessage {
+  type: 'MINDFLOW_CITATION_GRAPH';
+  libraryID?: number;
+  collectionKey?: string;
+  forceRefresh?: boolean;
+  maxNodes?: number;
+}
+
+export interface CitationGraphResultMessage extends BaseIPCMessage {
+  type: 'MINDFLOW_CITATION_GRAPH_RESULT';
+  success: boolean;
+  result?: CitationGraphSnapshot;
+  error?: string;
 }
