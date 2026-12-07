@@ -1,1 +1,1 @@
-790dd10a008a6ce24af3104aecb8d0b4a4af6d8bed42e00db4c07d72fe8cb2fc  zotero-mindflow-17.1.0.xpi
+35e3bdc777d14bd6d042a32f9396aa211fdd3e3bdd912fffc4b8c2563f87c25b  zotero-mindflow-17.1.1.xpi

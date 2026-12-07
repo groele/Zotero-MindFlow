@@ -189,9 +189,9 @@ mindflow-pref-webdav-autoSyncOnSave-desc = 每次在工作台保存导图时，�
 
 
 mindflow-pref-version = v{ $version }
-mindflow-pref-release-notes-text = 17.1.0：集成文库文献引文关系图谱、概念双链力导向视图与增量索引缓存
+mindflow-pref-release-notes-text = 17.1.1：引文图谱自动识别 Zotero 当前选中分类并解耦力导向模拟 Hook
 mindflow-pref-release-date = 2026-12-07
-mindflow-pref-release-xpi = zotero-mindflow-17.1.0.xpi
+mindflow-pref-release-xpi = zotero-mindflow-17.1.1.xpi
 mindflow-pref-release-repo = github.com/groele/Zotero-MindFlow
 mindflow-pref-release-aria = 版本信息
 mindflow-pref-notice-backup = 提示：额外保存文件夹不代替文献条目下的 .mindflow 附件。历史快照与完整版本回溯可在导图工作台顶栏的「历史」面板中直接浏览与一键恢复。

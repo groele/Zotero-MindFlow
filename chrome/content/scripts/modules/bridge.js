@@ -261,14 +261,28 @@
         return [];
       }
     }
+    function getActiveCollectionKey(Zotero) {
+      try {
+        const pane = Zotero?.getActiveZoteroPane?.() || Zotero?.getMainWindow?.()?.ZoteroPane;
+        const col = pane?.getSelectedCollection?.();
+        return col?.key ? String(col.key) : void 0;
+      } catch {
+        return void 0;
+      }
+    }
     async function getGraphSnapshot(options = {}) {
       const start = Date.now();
       const Zotero = getZotero();
       const libraryID = Number(options.libraryID || Zotero?.Libraries?.userLibraryID || 1);
+      const activeCollectionKey = options.collectionKey || getActiveCollectionKey(Zotero);
       const cacheKey = `${libraryID}:${options.collectionKey || "all"}`;
       if (!options.forceRefresh && dirtyIds.size === 0 && deletedIds.size === 0 && snapshotCache.has(cacheKey)) {
         const cached = snapshotCache.get(cacheKey);
-        return { ...cached, stats: { ...cached.stats, cacheHit: true, incrementalUpdates: 0, buildMs: Date.now() - start } };
+        return {
+          ...cached,
+          activeCollectionKey,
+          stats: { ...cached.stats, cacheHit: true, incrementalUpdates: 0, buildMs: Date.now() - start }
+        };
       }
       const { cacheHit, incrementalUpdates } = await ensureLibraryIndex(libraryID, options.forceRefresh === true);
       const scopedEntries = [];
@@ -319,7 +333,7 @@
         nodes,
         edges,
         collections: listCollections(Zotero, libraryID),
-        activeCollectionKey: options.collectionKey,
+        activeCollectionKey,
         stats: {
           totalItems: nodes.length,
           totalEdges: edges.length,

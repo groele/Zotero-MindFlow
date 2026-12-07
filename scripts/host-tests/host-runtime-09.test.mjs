@@ -66,6 +66,7 @@ test('bridge citation graph index builds O(N) edges, caches hits, and updates in
   const mockZotero = {
     Libraries: { userLibraryID: 1, get: () => ({ groupID: null }) },
     Collections: { getByLibrary: () => [{ key: 'COL_A', name: 'Transformers', libraryID: 1 }] },
+    getActiveZoteroPane: () => ({ getSelectedCollection: () => ({ key: 'COL_A' }) }),
     Items: {
       getAll: async () => {
         getAllCalls++;
@@ -85,6 +86,7 @@ test('bridge citation graph index builds O(N) edges, caches hits, and updates in
   const snap1 = await bridge.getCitationGraph({ libraryID: 1 });
   assert.equal(getAllCalls, 1);
   assert.equal(snap1.stats.cacheHit, false);
+  assert.equal(snap1.activeCollectionKey, 'COL_A');
   assert.equal(snap1.nodes.length, 2);
   assert.ok(snap1.edges.some((e) => e.source === 'paper:1:BBBB2222' && e.target === 'paper:1:AAAA1111' && e.kind === 'citation'));
   assert.ok(snap1.edges.some((e) => e.source === 'paper:1:BBBB2222' && e.target === 'paper:1:AAAA1111' && e.kind === 'zotero-relation'));

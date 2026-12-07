@@ -1,9 +1,9 @@
 {
-  "version": "17.1.0",
-  "file": "zotero-mindflow-17.1.0.xpi",
-  "size": 635615,
-  "sha256": "790dd10a008a6ce24af3104aecb8d0b4a4af6d8bed42e00db4c07d72fe8cb2fc",
-  "sha512": "4f4976c2eb11558508469d6bb6fa16fef4d6408c31d931048794ec7a8048d52870715d4a379f6e0bd413df0be675d5cb96793af6ba854e7aae8d2a02f8f70c9d",
+  "version": "17.1.1",
+  "file": "zotero-mindflow-17.1.1.xpi",
+  "size": 635862,
+  "sha256": "35e3bdc777d14bd6d042a32f9396aa211fdd3e3bdd912fffc4b8c2563f87c25b",
+  "sha512": "374fd2b6d8aaeceb7a2008e01395160a7ab0204f05430a44ae591273da5cbad22641f6e4e665df766893ed438185a79c35afbf6f085d3c4a0d010e317aeb9ef8",
   "entries": 68,
   "payloadVerifiedAgainstWorkspace": true,
   "updateFeedsVerified": [

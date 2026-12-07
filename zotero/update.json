@@ -3,15 +3,15 @@
     "mindflow@groele.org": {
       "updates": [
         {
-          "version": "17.1.0",
-          "update_link": "https://github.com/groele/Zotero-MindFlow/releases/download/v17.1.0/zotero-mindflow-17.1.0.xpi",
+          "version": "17.1.1",
+          "update_link": "https://github.com/groele/Zotero-MindFlow/releases/download/v17.1.1/zotero-mindflow-17.1.1.xpi",
           "applications": {
             "zotero": {
               "strict_min_version": "10.0",
               "strict_max_version": "12.*"
             }
           },
-          "update_hash": "sha512:4f4976c2eb11558508469d6bb6fa16fef4d6408c31d931048794ec7a8048d52870715d4a379f6e0bd413df0be675d5cb96793af6ba854e7aae8d2a02f8f70c9d"
+          "update_hash": "sha512:374fd2b6d8aaeceb7a2008e01395160a7ab0204f05430a44ae591273da5cbad22641f6e4e665df766893ed438185a79c35afbf6f085d3c4a0d010e317aeb9ef8"
         }
       ]
     }

@@ -5,13 +5,13 @@ import {
   filterGraph,
   mergeConceptAndCitationGraph,
 } from '../../core/graph/citationGraphBuilder';
-import { initializeGraphPositions, stepForceLayout } from '../../core/graph/forceLayout';
 import type { GraphBuildStats, GraphCollectionSummary, GraphFilterOptions, GraphNode } from '../../core/graph/graphTypes';
 import { fetchLibraryCitationGraph, type CitationGraphSnapshot } from '../../services/zotero/zoteroCitationGraph';
 import { locateItemInZotero, openItemPdfInZotero } from '../../services/zotero/zoteroBridge';
 import { uiText } from '../../services/zotero/zoteroEnvironment';
 import { KnowledgeGraphControls } from './KnowledgeGraphControls';
 import { KnowledgeGraphInspector } from './KnowledgeGraphInspector';
+import { useForceGraphSimulation } from './useForceGraphSimulation';
 
 interface KnowledgeCitationGraphProps {
   doc: MindMapDocument;
@@ -46,10 +46,7 @@ export const KnowledgeCitationGraph: React.FC<KnowledgeCitationGraphProps> = ({
   const [hoveredNodeId, setHoveredNodeId] = useState<string | null>(null);
   const [pan, setPan] = useState({ x: 0, y: 0, scale: 1 });
   const [filters, setFilters] = useState<GraphFilterOptions>(DEFAULT_FILTERS);
-  const [simTick, setSimTick] = useState(0);
-  const simNodesRef = useRef<GraphNode[]>([]);
   const draggingRef = useRef<{ mode: 'pan' | 'node'; nodeId?: string; startX: number; startY: number; origX: number; origY: number } | null>(null);
-  const rafRef = useRef<number | null>(null);
 
   const loadCitationData = useCallback(async (forceRefresh = false) => {
     setIsLoading(true);
@@ -75,50 +72,11 @@ export const KnowledgeCitationGraph: React.FC<KnowledgeCitationGraphProps> = ({
     [mergedGraph.nodes, mergedGraph.edges, filters],
   );
 
-  const startSimulation = useCallback((resetPositions = false) => {
-    if (rafRef.current !== null) cancelAnimationFrame(rafRef.current);
-    const width = containerRef.current?.clientWidth || 900;
-    const height = containerRef.current?.clientHeight || 620;
-    const prevById = new Map(simNodesRef.current.map((n) => [n.id, n]));
-    const seeded = filtered.nodes.map((n) => {
-      const prev = !resetPositions ? prevById.get(n.id) : undefined;
-      return prev ? { ...n, x: prev.x, y: prev.y, vx: prev.vx, vy: prev.vy, pinned: prev.pinned } : { ...n };
-    });
-    const needsInit = seeded.filter((n) => n.x === 0 && n.y === 0);
-    if (needsInit.length === seeded.length || resetPositions) {
-      simNodesRef.current = initializeGraphPositions(seeded, width, height);
-    } else {
-      const initialized = initializeGraphPositions(needsInit, width, height);
-      const initMap = new Map(initialized.map((n) => [n.id, n]));
-      simNodesRef.current = seeded.map((n) => initMap.get(n.id) || n);
-    }
-
-    let steps = 0;
-    const tick = () => {
-      const energy = stepForceLayout(simNodesRef.current, filtered.edges, { width, height });
-      steps++;
-      setSimTick((t) => (t + 1) % 1000000);
-      if (steps < 140 && energy > 0.08) {
-        rafRef.current = requestAnimationFrame(tick);
-      } else {
-        rafRef.current = null;
-      }
-    };
-    rafRef.current = requestAnimationFrame(tick);
-  }, [filtered.nodes, filtered.edges]);
-
-  useEffect(() => {
-    startSimulation(false);
-    return () => {
-      if (rafRef.current !== null) {
-        cancelAnimationFrame(rafRef.current);
-        rafRef.current = null;
-      }
-    };
-  }, [startSimulation]);
-
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  const nodeMap = useMemo(() => new Map(simNodesRef.current.map((n) => [n.id, n])), [simTick, filtered.nodes]);
+  const { simNodesRef, nodeMap, startSimulation, pinNodePosition } = useForceGraphSimulation({
+    nodes: filtered.nodes,
+    edges: filtered.edges,
+    containerRef,
+  });
 
   const activeFocusId = hoveredNodeId || selectedNodeId;
   const neighborSet = useMemo(() => {
@@ -160,12 +118,18 @@ export const KnowledgeCitationGraph: React.FC<KnowledgeCitationGraphProps> = ({
     const spanX = Math.max(200, maxX - minX + 120);
     const spanY = Math.max(200, maxY - minY + 120);
     const scale = Math.max(0.25, Math.min(1.5, Math.min(w / spanX, h / spanY)));
-    setPan({
-      scale,
-      x: w / 2 - ((minX + maxX) / 2) * scale,
-      y: h / 2 - ((minY + maxY) / 2) * scale,
+    setPan({ scale, x: w / 2 - ((minX + maxX) / 2) * scale, y: h / 2 - ((minY + maxY) / 2) * scale });
+  }, [simNodesRef]);
+
+  const handleChangeFilters = useCallback((patch: Partial<GraphFilterOptions>) => {
+    setFilters((prev) => {
+      const next = { ...prev, ...patch };
+      if (patch.scope === 'collection' && !next.collectionKey && citationSnapshot?.activeCollectionKey) {
+        next.collectionKey = citationSnapshot.activeCollectionKey;
+      }
+      return next;
     });
-  }, []);
+  }, [citationSnapshot?.activeCollectionKey]);
 
   const handleMouseMove = (e: React.MouseEvent) => {
     const drag = draggingRef.current;
@@ -173,13 +137,7 @@ export const KnowledgeCitationGraph: React.FC<KnowledgeCitationGraphProps> = ({
     if (drag.mode === 'pan') {
       setPan((p) => ({ ...p, x: drag.origX + (e.clientX - drag.startX), y: drag.origY + (e.clientY - drag.startY) }));
     } else if (drag.mode === 'node' && drag.nodeId) {
-      const target = simNodesRef.current.find((n) => n.id === drag.nodeId);
-      if (target) {
-        target.x = drag.origX + (e.clientX - drag.startX) / pan.scale;
-        target.y = drag.origY + (e.clientY - drag.startY) / pan.scale;
-        target.pinned = true;
-        setSimTick((t) => (t + 1) % 1000000);
-      }
+      pinNodePosition(drag.nodeId, drag.origX + (e.clientX - drag.startX) / pan.scale, drag.origY + (e.clientY - drag.startY) / pan.scale);
     }
   };
 
@@ -195,7 +153,7 @@ export const KnowledgeCitationGraph: React.FC<KnowledgeCitationGraphProps> = ({
     >
       <KnowledgeGraphControls
         filters={filters}
-        onChangeFilters={(patch) => setFilters((prev) => ({ ...prev, ...patch }))}
+        onChangeFilters={handleChangeFilters}
         collections={collections}
         stats={stats}
         visibleNodeCount={filtered.nodes.length}
